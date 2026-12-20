@@ -1,13 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import {
-  AlertTriangle,
-  ArrowRight,
-  CheckCircle2,
-  ShieldAlert,
-  XCircle,
-} from "lucide-react";
+import { AlertTriangle, ArrowRight, ShieldAlert, XCircle } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useDemoStore } from "@/components/providers/demo-store";
 import { BookingStatusBadge } from "@/components/ui/badge";
@@ -117,44 +111,29 @@ export function ProvisionalHoldAlertsPanel() {
     [confirmBooking],
   );
 
-  if (!todayYmd) return null;
+  if (!todayYmd || alertCount === 0) return null;
 
   return (
     <section
       id="alerts"
       className="scroll-mt-20 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900"
     >
-      <div
-        className={`flex flex-col gap-3 border-b px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:px-5 ${
-          alertCount > 0
-            ? "border-rose-200/80 bg-rose-50/90 dark:border-rose-500/30 dark:bg-rose-950/40"
-            : "border-slate-100 bg-slate-50/60 dark:border-slate-800 dark:bg-slate-800/40"
-        }`}
-      >
+      <div className="flex flex-col gap-3 border-b border-rose-200/80 bg-rose-50/90 px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:px-5 dark:border-rose-500/30 dark:bg-rose-950/40">
         <div className="flex gap-3">
-          {alertCount > 0 ? (
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-600 text-white shadow-md">
-              <ShieldAlert className="h-5 w-5" aria-hidden />
-            </span>
-          ) : (
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-md">
-              <CheckCircle2 className="h-5 w-5" aria-hidden />
-            </span>
-          )}
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-600 text-white shadow-md">
+            <ShieldAlert className="h-5 w-5" aria-hidden />
+          </span>
           <div>
             <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Alerts</h2>
             <p className="mt-0.5 max-w-xl text-sm text-slate-600 dark:text-slate-400">
-              {alertCount > 0
-                ? `Provisional bookings held longer than ${PROVISIONAL_HOLD_DAYS} days — confirm or cancel to release rooms.`
-                : `No provisional holds are past the ${PROVISIONAL_HOLD_DAYS}-day limit.`}
+              Provisional bookings held longer than {PROVISIONAL_HOLD_DAYS} days — confirm or
+              cancel to release rooms.
             </p>
           </div>
         </div>
-        {alertCount > 0 ? (
-          <span className="inline-flex h-8 items-center self-start rounded-full bg-rose-600 px-3 text-xs font-bold text-white">
-            {alertCount} action{alertCount === 1 ? "" : "s"} needed
-          </span>
-        ) : null}
+        <span className="inline-flex h-8 items-center self-start rounded-full bg-rose-600 px-3 text-xs font-bold text-white">
+          {alertCount} action{alertCount === 1 ? "" : "s"} needed
+        </span>
       </div>
 
       {message ? (
@@ -163,8 +142,7 @@ export function ProvisionalHoldAlertsPanel() {
         </p>
       ) : null}
 
-      {alertCount > 0 ? (
-        <ul className="divide-y divide-slate-100 dark:divide-slate-800">
+      <ul className="divide-y divide-slate-100 dark:divide-slate-800">
           {alerts.map((booking) => {
             const busy = busyId === booking.id;
             return (
@@ -216,13 +194,7 @@ export function ProvisionalHoldAlertsPanel() {
               </li>
             );
           })}
-        </ul>
-      ) : (
-        <p className="px-5 py-6 text-center text-sm text-slate-500 dark:text-slate-400">
-          New provisional reservations appear here if they are not confirmed or cancelled within{" "}
-          {PROVISIONAL_HOLD_DAYS} days.
-        </p>
-      )}
+      </ul>
     </section>
   );
 }

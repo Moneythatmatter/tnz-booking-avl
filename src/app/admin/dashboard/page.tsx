@@ -240,8 +240,6 @@ export default function DashboardPage() {
       />
 
       <main className="admin-main space-y-5 sm:space-y-8">
-        <ProvisionalHoldAlertsPanel />
-
         <section className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-br from-indigo-600 via-indigo-700 to-cyan-700 p-4 text-white shadow-xl shadow-indigo-500/20 sm:rounded-3xl sm:p-6 lg:p-8 dark:border-indigo-500/30">
           <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
           <div className="pointer-events-none absolute -bottom-20 left-1/3 h-40 w-40 rounded-full bg-cyan-400/20 blur-2xl" />
@@ -296,6 +294,8 @@ export default function DashboardPage() {
             </div>
           ))}
         </div>
+
+        <ProvisionalHoldAlertsPanel />
 
         <section className="grid gap-4 sm:gap-6 lg:grid-cols-3">
           <Panel
