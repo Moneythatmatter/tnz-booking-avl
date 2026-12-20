@@ -1,8 +1,21 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f4f6fb;
+  --foreground: #0f172a;
+  --accent-from: #6366f1;
+  --accent-to: #0891b2;
+  --surface: #ffffff;
+  --muted: #64748b;
+}
+
+.dark {
+  --background: #0b0f1a;
+  --foreground: #f1f5f9;
+  --surface: #111827;
+  --muted: #94a3b8;
 }
 
 @theme inline {
@@ -12,15 +25,90 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.mesh-page-bg {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgb(99 102 241 / 0.18), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgb(6 182 212 / 0.12), transparent),
+    radial-gradient(ellipse 50% 50% at 0% 100%, rgb(139 92 246 / 0.08), transparent);
+}
+
+.dark .mesh-page-bg {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgb(99 102 241 / 0.22), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgb(6 182 212 / 0.1), transparent),
+    radial-gradient(ellipse 50% 50% at 0% 100%, rgb(139 92 246 / 0.12), transparent);
+}
+
+.mesh-admin-bg {
+  background-color: #eef1f8;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgb(99 102 241 / 0.06), transparent 40%),
+    radial-gradient(circle at 80% 0%, rgb(6 182 212 / 0.08), transparent 35%);
+}
+
+.dark .mesh-admin-bg {
+  background-color: #0b0f1a;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgb(99 102 241 / 0.12), transparent 40%),
+    radial-gradient(circle at 80% 0%, rgb(6 182 212 / 0.1), transparent 35%);
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 px-5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:from-indigo-500 hover:to-cyan-500 hover:shadow-indigo-500/30 active:scale-[0.98];
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-xl border border-slate-200/80 bg-white/80 px-5 text-sm font-medium text-slate-700 shadow-sm backdrop-blur transition hover:bg-white dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-200 dark:hover:bg-slate-900;
+}
+
+.card-glass {
+  @apply rounded-2xl border border-white/60 bg-white/70 shadow-xl shadow-slate-200/40 backdrop-blur-md dark:border-slate-700/50 dark:bg-slate-900/60 dark:shadow-black/20;
+}
+
+.nav-active {
+  @apply bg-gradient-to-r from-indigo-600 to-cyan-600 text-white shadow-md shadow-indigo-500/30;
+}
+
+.admin-main {
+  @apply flex-1 space-y-6 p-4 sm:p-6 lg:p-8;
+}
+
+.portal-page {
+  @apply mx-auto w-full max-w-[96rem] space-y-4 px-4 py-4 sm:space-y-6 sm:px-6 sm:py-6 lg:px-8 lg:py-8;
+}
+
+.admin-header-actions {
+  @apply flex max-w-[55%] shrink-0 flex-wrap items-center justify-end gap-1.5 sm:max-w-none sm:gap-2;
+}
+
+.btn-header {
+  @apply !h-9 !gap-1.5 !px-3 !text-xs sm:!h-10 sm:!gap-2 sm:!px-4 sm:!text-sm;
+}
+
+.admin-stat-grid {
+  @apply grid grid-cols-2 gap-2.5 sm:gap-4;
+}
+
+.admin-stat-grid-3 {
+  @apply grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4;
+}
+
+/* Hide on phone so 2-column stat rows stay a full grid (odd cards from sm+). */
+.stat-only-sm {
+  @apply hidden min-w-0 sm:block;
+}
+
+.admin-table-cell {
+  @apply px-3 py-3 sm:px-6 sm:py-4;
+}
+
+.admin-table-head {
+  @apply px-3 py-3 font-medium sm:px-6 sm:py-3.5;
 }

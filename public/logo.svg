@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-label="TNX Hotels">
+  <defs>
+    <linearGradient id="tnx-bg" x1="8" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4338ca"/>
+      <stop offset=".5" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#0e7490"/>
+    </linearGradient>
+    <linearGradient id="window-glow" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fef3c7"/>
+      <stop offset="1" stop-color="#fde68a"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="13" fill="url(#tnx-bg)"/>
+  <!-- Roof & sign band -->
+  <path fill="#fff" fill-opacity=".96" d="M12 15.5 24 9l12 6.5V20H12z"/>
+  <rect x="20" y="10.5" width="8" height="3.5" rx="1" fill="#4338ca" fill-opacity=".35"/>
+  <rect x="21.25" y="11.35" width="5.5" height="2" rx=".5" fill="#fff" fill-opacity=".95"/>
+  <!-- Building -->
+  <rect x="12" y="20" width="24" height="18" rx="2.5" fill="#fff" fill-opacity=".94"/>
+  <!-- Windows (availability hint: one lit) -->
+  <rect x="15" y="22.5" width="5" height="4" rx="1" fill="#c7d2fe" fill-opacity=".55"/>
+  <rect x="21.5" y="22.5" width="5" height="4" rx="1" fill="url(#window-glow)"/>
+  <rect x="28" y="22.5" width="5" height="4" rx="1" fill="#c7d2fe" fill-opacity=".45"/>
+  <rect x="15" y="28.5" width="5" height="4" rx="1" fill="#c7d2fe" fill-opacity=".45"/>
+  <rect x="21.5" y="28.5" width="5" height="4" rx="1" fill="#99f6e4" fill-opacity=".85"/>
+  <rect x="28" y="28.5" width="5" height="4" rx="1" fill="#c7d2fe" fill-opacity=".55"/>
+  <!-- Entrance -->
+  <rect x="21" y="33" width="6" height="5" rx="1.25" fill="#312e81" fill-opacity=".75"/>
+  <circle cx="26" cy="35.5" r=".65" fill="#fde68a"/>
+</svg>
