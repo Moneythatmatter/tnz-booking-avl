@@ -60,6 +60,14 @@ export function formatDayHeader(date: Date): { weekday: string; label: string } 
   return { weekday, label };
 }
 
+/** Grid label: `DD-MM-YY` (e.g. 20-12-26). */
+export function formatDayDmyShort(date: Date): string {
+  const dd = String(date.getDate()).padStart(2, "0");
+  const mm = String(date.getMonth() + 1).padStart(2, "0");
+  const yy = String(date.getFullYear() % 100).padStart(2, "0");
+  return `${dd}-${mm}-${yy}`;
+}
+
 export function formatMonthYear(date: Date): string {
   return date.toLocaleDateString("en-IN", { month: "long", year: "numeric" });
 }

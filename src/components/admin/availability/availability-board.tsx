@@ -14,6 +14,7 @@ import {
   cellStatusStyle,
   checkoutAfterLastNight,
   computeDayMetrics,
+  formatDayDmyShort,
   formatMonthYear,
   getBookingForRoomOnDate,
   getDayCellStatus,
@@ -458,23 +459,13 @@ export function AvailabilityBoard({
 }
 
 function GridTodayHeader({ compact }: { compact: boolean }) {
-  const [todayParts, setTodayParts] = useState<{
-    dayNum: string;
-    weekday: string;
-  } | null>(null);
+  const [todayLabel, setTodayLabel] = useState<string | null>(null);
 
   useEffect(() => {
-    const d = new Date();
-    setTodayParts({
-      dayNum: String(d.getDate()).padStart(2, "0"),
-      weekday: d
-        .toLocaleDateString("en-IN", { weekday: "short" })
-        .slice(0, 2)
-        .toUpperCase(),
-    });
+    setTodayLabel(formatDayDmyShort(new Date()));
   }, []);
 
-  if (!todayParts) {
+  if (!todayLabel) {
     return <span className="text-[9px] font-bold uppercase text-slate-500">Date</span>;
   }
 
@@ -488,16 +479,11 @@ function GridTodayHeader({ compact }: { compact: boolean }) {
         Today
       </div>
       <div
-        className={`font-bold text-emerald-950 ${compact ? "text-[11px]" : "text-[13px]"}`}
-      >
-        {todayParts.dayNum}
-      </div>
-      <div
-        className={`font-semibold uppercase text-emerald-700 ${
-          compact ? "text-[7px]" : "text-[9px]"
+        className={`font-bold tabular-nums text-emerald-950 ${
+          compact ? "text-[9px]" : "text-[11px]"
         }`}
       >
-        {todayParts.weekday}
+        {todayLabel}
       </div>
     </div>
   );
@@ -623,8 +609,7 @@ function DateRow({
 }) {
   const ymd = toYmd(day);
   const today = isToday(day);
-  const weekday = day.toLocaleDateString("en-IN", { weekday: "short" });
-  const dayNum = String(day.getDate()).padStart(2, "0");
+  const dateLabel = formatDayDmyShort(day);
   const metrics = computeDayMetrics(allRooms, bookings, ymd);
   const rowBg = today ? PMS.todayHighlight : PMS.rowBg;
 
@@ -636,19 +621,21 @@ function DateRow({
         }`}
         style={{ backgroundColor: today ? PMS.todayDateColumn : rowBg }}
       >
+        {today ? (
+          <div
+            className={`font-bold uppercase leading-none text-emerald-700 ${
+              compact ? "text-[6px]" : "text-[7px]"
+            }`}
+          >
+            Today
+          </div>
+        ) : null}
         <div
-          className={`font-bold leading-tight ${
+          className={`font-bold tabular-nums leading-tight ${
             today ? "text-emerald-950" : "text-slate-900"
-          } ${compact ? "text-[10px]" : "text-[12px]"}`}
+          } ${compact ? "text-[9px]" : "text-[11px]"}`}
         >
-          {dayNum}
-        </div>
-        <div
-          className={`font-semibold uppercase ${
-            today ? "text-emerald-700" : "text-slate-600"
-          } ${compact ? "text-[7px]" : "text-[9px]"}`}
-        >
-          {weekday.slice(0, 2)}
+          {dateLabel}
         </div>
       </td>
       {columnRooms.map((room) => {
